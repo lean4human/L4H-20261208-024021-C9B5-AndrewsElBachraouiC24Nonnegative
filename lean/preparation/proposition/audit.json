@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The shift is at least 4, so degrees 0 through 3 have zero coefficients. At degree 4, only j=0 contributes and all its factor constant terms equal 1.",
+      "clause": "geometric-inverse",
+      "conclusion": "For every n in ℕ, the integer coefficient of q^n is at least zero.",
+      "definitions": "With d=2j+1+2i>0 this is the inverse of 1−q^d. Squaring supplies the two identical denominator factors.",
+      "dependencies": "The target uses Mathlib PowerSeries over ℤ, finite sums and products, and the ordinary order on ℤ. The exact coefficient computation follows from equation (1.2) and the degree estimate. The later proof uses the pinned upstream formalization, cited separately.",
+      "hypotheses": "The parameters are fixed at (2,4). The index n is an arbitrary natural number and has no further hypotheses.",
+      "nonvacuity": "The domain contains every natural number. The coefficient at n=4 equals 1 and the inequality also includes zero coefficients.",
+      "quantifiers": "For any natural exponent t, the coefficient of geom d is 1 exactly when d divides t.",
+      "scope_and_credit": "Section 2, Conjecture 2, p. 3 fixes C′(2,4,n). Section 1, p. 1 supplies (1.2) and defines positivity as coefficientwise nonnegativity, including n=0. Section 8 discusses oscillation at m=5 and poses a separate existence question for m>4. George E. Andrews and Mohamed El Bachraoui proposed the conjecture in the 2025 preprint. Theorem 1 transforms the series. The full subsequent Lean proof is credited to the fixed trureturing source AndrewsElBachraouiTwo.result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The shift is at least 4, so degrees 0 through 3 have zero coefficients. At degree 4, only j=0 contributes and all its factor constant terms equal 1.",
+      "clause": "series-and-truncation",
+      "conclusion": "For every n in ℕ, the integer coefficient of q^n is at least zero.",
+      "definitions": "The shift q^{4(2j+1)} places each omitted summand j>n above degree n. For i>n, all three factor exponents exceed n, so the numerator and inverse factors agree with 1 through q^n. The truncation at j,i≤n therefore computes the exact degree-n coefficient of the infinite series. This holds independently at every degree.",
+      "dependencies": "The target uses Mathlib PowerSeries over ℤ, finite sums and products, and the ordinary order on ℤ. The exact coefficient computation follows from equation (1.2) and the degree estimate. The later proof uses the pinned upstream formalization, cited separately.",
+      "hypotheses": "The parameters are fixed at (2,4). The index n is an arbitrary natural number and has no further hypotheses.",
+      "nonvacuity": "The domain contains every natural number. The coefficient at n=4 equals 1 and the inequality also includes zero coefficients.",
+      "quantifiers": "The cutoff is n at each desired coefficient degree and can increase without bound.",
+      "scope_and_credit": "Section 2, Conjecture 2, p. 3 fixes C′(2,4,n). Section 1, p. 1 supplies (1.2) and defines positivity as coefficientwise nonnegativity, including n=0. Section 8 discusses oscillation at m=5 and poses a separate existence question for m>4. George E. Andrews and Mohamed El Bachraoui proposed the conjecture in the 2025 preprint. Theorem 1 transforms the series. The full subsequent Lean proof is credited to the fixed trureturing source AndrewsElBachraouiTwo.result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The shift is at least 4, so degrees 0 through 3 have zero coefficients. At degree 4, only j=0 contributes and all its factor constant terms equal 1.",
+      "clause": "coefficient-and-quantifier",
+      "conclusion": "For every n in ℕ, the integer coefficient of q^n is at least zero.",
+      "definitions": "The separately defined coeff reads degree n of the n-truncation over ℤ. The inequality is 0≤coeff n.",
+      "dependencies": "The target uses Mathlib PowerSeries over ℤ, finite sums and products, and the ordinary order on ℤ. The exact coefficient computation follows from equation (1.2) and the degree estimate. The later proof uses the pinned upstream formalization, cited separately.",
+      "hypotheses": "The parameters are fixed at (2,4). The index n is an arbitrary natural number and has no further hypotheses.",
+      "nonvacuity": "The domain contains every natural number. The coefficient at n=4 equals 1 and the inequality also includes zero coefficients.",
+      "quantifiers": "Every natural n is quantified, including zero.",
+      "scope_and_credit": "Section 2, Conjecture 2, p. 3 fixes C′(2,4,n). Section 1, p. 1 supplies (1.2) and defines positivity as coefficientwise nonnegativity, including n=0. Section 8 discusses oscillation at m=5 and poses a separate existence question for m>4. George E. Andrews and Mohamed El Bachraoui proposed the conjecture in the 2025 preprint. Theorem 1 transforms the series. The full subsequent Lean proof is credited to the fixed trureturing source AndrewsElBachraouiTwo.result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3792d9b1ddf22e5a896a5d4ca6937a91f1415009eb0f8e002aa8b318aa8a3f19",
+  "repository": "lean4human/L4H-20261208-024021-C9B5-AndrewsElBachraouiC24Nonnegative",
+  "reviewer_operation": "site-review-m_K_8vvyUYNBbJ7zJibYqapbJfSlvwSXNUcYbkPSTdU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The anchors cover the inverse factors, equation (1.2) at k=2 and m=4 with its exact degree-wise truncation, and the universal integer inequality from Section 2, Conjecture 2. The English and Chinese portal statements have the same series, range, inequality, source credits and truncation rationale. The shift and every omitted factor preserve the relevant coefficients. Section 1 defines nonnegativity including at n=0. The adjacent discussion of C′(2,5,n) concerns different parameters. The paper proposes the (2,4) statement and the fixed trureturing declaration proves it in the positive direction.",
+  "source_digest": "801232822e4e11c07395744d65b72c6b82d126d5b09f2f5cf145dcf6e9020a46",
+  "target_id": "proposition"
+}

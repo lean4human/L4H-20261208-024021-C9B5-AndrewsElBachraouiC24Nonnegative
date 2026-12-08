@@ -1,0 +1,88 @@
+{
+  "clauses": [
+    {
+      "excerpt": "each geometric inverse in the denominator",
+      "id": "geometric-inverse",
+      "lean_fragment": "PowerSeries.mk fun t => if d ∣ t then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\sum_{n\\ge 0} C'(2,4,n)q^n = \\sum_{j\\ge0} q^{4(2j+1)}\\frac{(q^{2j+2},q^{2j+4};q^2)_\\infty}{(q^{2j+1};q^2)_\\infty^{\\,2}}.$$",
+      "id": "series-and-truncation",
+      "lean_fragment": "  ∑ j ∈ Finset.range (n + 1), X ^ (4 * (2 * j + 1)) *\n    ∏ i ∈ Finset.range (n + 1),\n      ((1 - X ^ (2 * j + 2 + 2 * i)) * (1 - X ^ (2 * j + 4 + 2 * i)) *\n        AndrewsElBachraouiC24.geom (2 * j + 1 + 2 * i) ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove $C'(2,4,n)\\ge 0$ for every natural number $n$, including $0$.",
+      "id": "coefficient-and-quantifier",
+      "lean_fragment": "∀ n : ℕ, 0 ≤ AndrewsElBachraouiC24.coeff n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fc5206cb4ebc6b885d690e5a130fcbdd1b6fc151",
+  "reading": {
+    "en": {
+      "contribution": "This target expresses the complete coefficientwise inequality of Section 2, Conjecture 2 over ℤ using an exact finite truncation at each degree.",
+      "credit": "George E. Andrews and Mohamed El Bachraoui proposed Conjecture 2 in arXiv:2507.09276v1 (2025). Theorem 1 transforms the generating function. The full Lean proof is recorded by trureturing as AndrewsElBachraouiTwo.result at e06a13acafb2078b0f9de23b9d7aeb845b287ea0.",
+      "motivation": "With k=2, the authors establish nonnegative coefficients at m=3 and ask for coefficientwise nonnegativity at m=4. By equation (2.1), this also gives the corresponding signed two-color partition inequality.",
+      "statement": "Define the coefficients $C'(2,4,n)$ by specializing equation (1.2) to $(k,m)=(2,4)$.\n\n$$\\sum_{n\\ge 0} C'(2,4,n)q^n = \\sum_{j\\ge0} q^{4(2j+1)}\\frac{(q^{2j+2},q^{2j+4};q^2)_\\infty}{(q^{2j+1};q^2)_\\infty^{\\,2}}.$$\n\nProve $C'(2,4,n)\\ge 0$ for every natural number $n$, including $0$.",
+      "title": "Nonnegativity of the two-color partition coefficients C′(2,4,n) (Andrews–El Bachraoui, Conjecture 2)"
+    },
+    "zh": {
+      "contribution": "本题对每个次数作精确的有限截断，在整系数形式幂级数中表达第 2 节猜想 2 的全域系数非负性。",
+      "credit": "George E. Andrews 和 Mohamed El Bachraoui 在 arXiv:2507.09276v1（2025）中提出猜想 2。原文定理 1 给出生成函数的变换。完整 Lean 证明见 trureturing 固定提交 e06a13acafb2078b0f9de23b9d7aeb845b287ea0 中的 AndrewsElBachraouiTwo.result。",
+      "motivation": "原文在 k=2 时证明了 m=3 的系数非负性，并猜想 m=4 也逐项非负。由式 (2.1)，该猜想还给出对应的双色分拆带符号计数不等式。",
+      "statement": "在公式 (1.2) 中取 $(k,m)=(2,4)$，定义系数 $C'(2,4,n)$。\n\n$$\\sum_{n\\ge 0} C'(2,4,n)q^n = \\sum_{j\\ge0} q^{4(2j+1)}\\frac{(q^{2j+2},q^{2j+4};q^2)_\\infty}{(q^{2j+1};q^2)_\\infty^{\\,2}}.$$\n\n证明对每个自然数 $n$（包括 $0$），都有 $C'(2,4,n)\\ge 0$。",
+      "title": "双色分拆系数 C′(2,4,n) 的非负性（Andrews–El Bachraoui 猜想 2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-024021-C9B5-AndrewsElBachraouiC24Nonnegative",
+  "review_scope": {
+    "boundary_cases": "The shift is at least 4, so degrees 0 through 3 have zero coefficients. At degree 4, only j=0 contributes and all its factor constant terms equal 1.",
+    "correspondence": {
+      "conclusion": "For every n in ℕ, the integer coefficient of q^n is at least zero.",
+      "correspondence": "The shift q^{4(2j+1)} places each omitted summand j>n above degree n. For i>n, all three factor exponents exceed n, so the numerator and inverse factors agree with 1 through q^n. The truncation at j,i≤n therefore computes the exact degree-n coefficient of the infinite series. This holds independently at every degree.",
+      "definitions": "In equation (1.2), specialize k=2 and m=4 and write j for the summation index. The numerator factors have exponents 2j+2+2i and 2j+4+2i. The squared inverse factors have exponent 2j+1+2i. This exponent is always positive. The geometric inverse has integer coefficient 1 precisely at multiples of that exponent.",
+      "hypotheses": "The parameters are fixed at (2,4). The index n is an arbitrary natural number and has no further hypotheses.",
+      "reviewer": "site-review-m_K_8vvyUYNBbJ7zJibYqapbJfSlvwSXNUcYbkPSTdU",
+      "scope": "Section 2, Conjecture 2, p. 3 fixes C′(2,4,n). Section 1, p. 1 supplies (1.2) and defines positivity as coefficientwise nonnegativity, including n=0. Section 8 discusses oscillation at m=5 and poses a separate existence question for m>4. George E. Andrews and Mohamed El Bachraoui proposed the conjecture in the 2025 preprint. Theorem 1 transforms the series. The full subsequent Lean proof is credited to the fixed trureturing source AndrewsElBachraouiTwo.result.",
+      "source_statement": "The formal power series with coefficients C′(2,4,n) is positive, in the sense defined in Section 1 of Andrews and El Bachraoui, arXiv:2507.09276v1."
+    },
+    "dependencies": "The target uses Mathlib PowerSeries over ℤ, finite sums and products, and the ordinary order on ℤ. The exact coefficient computation follows from equation (1.2) and the degree estimate. The later proof uses the pinned upstream formalization, cited separately.",
+    "domains": "Degrees n and summation indices j,i are natural numbers including zero. The coefficients lie in ℤ.",
+    "nonvacuity": "The domain contains every natural number. The coefficient at n=4 equals 1 and the inequality also includes zero coefficients.",
+    "preparer": "site-publication-fc5206cb4ebc6b885d690e5a130fcbdd1b6fc151",
+    "reviewer": "site-review-m_K_8vvyUYNBbJ7zJibYqapbJfSlvwSXNUcYbkPSTdU",
+    "source_sha256": "801232822e4e11c07395744d65b72c6b82d126d5b09f2f5cf145dcf6e9020a46",
+    "target_digest": "581817b41fb278da4cc44e4987ff3569bdd0ee5f9c901528f6a7ae32896ca6cd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "George E. Andrews",
+      "Mohamed El Bachraoui"
+    ],
+    "locator": "§2, Conjecture 2, PDF p. 3. Equation (1.2) and the definition of a positive series are in §1, PDF p. 1.",
+    "path": "README.md",
+    "prior_credit": "Andrews and El Bachraoui posed the full statement as Conjecture 2 in the cited preprint. Theorem 1 supplies a transformation for the generating function. The pinned trureturing declaration AndrewsElBachraouiTwo.result separately proves the full conjecture for every natural n.",
+    "revision": "fc5206cb4ebc6b885d690e5a130fcbdd1b6fc151",
+    "sha256": "801232822e4e11c07395744d65b72c6b82d126d5b09f2f5cf145dcf6e9020a46"
+  },
+  "source_digest": "801232822e4e11c07395744d65b72c6b82d126d5b09f2f5cf145dcf6e9020a46",
+  "sources": {
+    "README.md": {
+      "sha256": "801232822e4e11c07395744d65b72c6b82d126d5b09f2f5cf145dcf6e9020a46"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Basic\n\nopen PowerSeries\nopen scoped BigOperators\n\n/-- The formal series inverse of `1 - X ^ d` for `d > 0`. -/\nnoncomputable def AndrewsElBachraouiC24.geom (d : ℕ) : PowerSeries ℤ :=\n  PowerSeries.mk fun t => if d ∣ t then 1 else 0\n\n/-- The truncation of equation (1.2) used to read degrees through `n` at `(k,m) = (2,4)`. -/\nnoncomputable def AndrewsElBachraouiC24.trunc (n : ℕ) : PowerSeries ℤ :=\n  ∑ j ∈ Finset.range (n + 1), X ^ (4 * (2 * j + 1)) *\n    ∏ i ∈ Finset.range (n + 1),\n      ((1 - X ^ (2 * j + 2 + 2 * i)) * (1 - X ^ (2 * j + 4 + 2 * i)) *\n        AndrewsElBachraouiC24.geom (2 * j + 1 + 2 * i) ^ 2)\n\n/-- The coefficient `C'(2,4,n)` in equation (1.2). -/\nnoncomputable def AndrewsElBachraouiC24.coeff (n : ℕ) : ℤ :=\n  PowerSeries.coeff n (AndrewsElBachraouiC24.trunc n)\n\n/-- Conjecture 2 of Andrews and El Bachraoui, arXiv:2507.09276v1, §2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 ≤ AndrewsElBachraouiC24.coeff n\n",
+    "state": "preparing",
+    "target_digest": "581817b41fb278da4cc44e4987ff3569bdd0ee5f9c901528f6a7ae32896ca6cd"
+  },
+  "target_id": "proposition"
+}
