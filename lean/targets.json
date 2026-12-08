@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-024021-C9B5-AndrewsElBachraouiC24Nonnegative",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Define the coefficients $C'(2,4,n)$ by specializing equation (1.2) to $(k,m)=(2,4)$.\n\n$$\\sum_{n\\ge 0} C'(2,4,n)q^n = \\sum_{j\\ge0} q^{4(2j+1)}\\frac{(q^{2j+2},q^{2j+4};q^2)_\\infty}{(q^{2j+1};q^2)_\\infty^{\\,2}}.$$\n\nProve $C'(2,4,n)\\ge 0$ for every natural number $n$, including $0$.",
+          "title": "Nonnegativity of the two-color partition coefficients C′(2,4,n) (Andrews–El Bachraoui, Conjecture 2)",
+          "value": "The conjecture extends coefficient nonnegativity to the next multiplicity after m=3 at k=2. It gives a signed counting inequality for the associated two-color partitions with odd smallest part."
+        },
+        "zh": {
+          "statement": "在公式 (1.2) 中取 $(k,m)=(2,4)$，定义系数 $C'(2,4,n)$。\n\n$$\\sum_{n\\ge 0} C'(2,4,n)q^n = \\sum_{j\\ge0} q^{4(2j+1)}\\frac{(q^{2j+2},q^{2j+4};q^2)_\\infty}{(q^{2j+1};q^2)_\\infty^{\\,2}}.$$\n\n证明对每个自然数 $n$（包括 $0$），都有 $C'(2,4,n)\\ge 0$。",
+          "title": "双色分拆系数 C′(2,4,n) 的非负性（Andrews–El Bachraoui 猜想 2）",
+          "value": "该猜想将 k=2 时的系数非负性从重数 m=3 推进到 m=4，并给出相应的最小部件为奇数的双色分拆的带符号计数不等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "George E. Andrews",
+          "Mohamed El Bachraoui"
+        ],
+        "locator": "§2, Conjecture 2, PDF p. 3. Equation (1.2) and the definition of a positive series are in §1, PDF p. 1.",
+        "path": "README.md",
+        "prior_credit": "Andrews and El Bachraoui posed the full statement as Conjecture 2 in the cited preprint. Theorem 1 supplies a transformation for the generating function. The pinned trureturing declaration AndrewsElBachraouiTwo.result separately proves the full conjecture for every natural n.",
+        "revision": "fc5206cb4ebc6b885d690e5a130fcbdd1b6fc151",
+        "sha256": "801232822e4e11c07395744d65b72c6b82d126d5b09f2f5cf145dcf6e9020a46"
+      },
+      "state": "preparing",
+      "target_digest": "581817b41fb278da4cc44e4987ff3569bdd0ee5f9c901528f6a7ae32896ca6cd"
+    }
+  }
 }
